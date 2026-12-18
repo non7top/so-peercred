@@ -1,0 +1,71 @@
+name: so-peercred
+
+x-labels: &labels
+  local.repo: non7top/so-peercred
+  local.purpose: build and test the so-peercred npm package
+  local.lifecycle: disposable
+
+x-dev: &dev
+  user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+  working_dir: /app
+  network_mode: none
+  labels: *labels
+  volumes:
+    - .:/app
+
+services:
+  dev:
+    <<: *dev
+    build:
+      context: .
+      args:
+        NODE_VERSION: "${NODE_VERSION:-22}"
+        BASE: glibc
+      labels: *labels
+    image: so-peercred-dev
+
+  dev-musl:
+    <<: *dev
+    build:
+      context: .
+      args:
+        NODE_VERSION: "${NODE_VERSION:-22}"
+        BASE: musl
+      labels: *labels
+    image: so-peercred-dev-musl
+
+  cross:
+    <<: *dev
+    build:
+      context: .
+      args:
+        NODE_VERSION: "${NODE_VERSION:-22}"
+        BASE: cross
+      labels: *labels
+    image: so-peercred-cross
+
+  bun:
+    <<: *dev
+    image: oven/bun:1
+    entrypoint: ["bun"]
+
+  deno:
+    <<: *dev
+    image: denoland/deno:latest
+    entrypoint: ["deno"]
+    environment:
+      DENO_DIR: /tmp/deno
+
+  # Runs the compiled tests on another CPU under QEMU. EMU_PLATFORM is for
+  # example linux/arm/v7, linux/ppc64le or linux/s390x. Runs prebuilds/ as built.
+  emu:
+    <<: *dev
+    image: "node:${NODE_VERSION:-22}-slim"
+    platform: "${EMU_PLATFORM:-linux/amd64}"
+    entrypoint: ["node", "--test"]
+
+  emu-musl:
+    <<: *dev
+    image: "node:${NODE_VERSION:-22}-alpine"
+    platform: "${EMU_PLATFORM:-linux/amd64}"
+    entrypoint: ["node", "--test"]
