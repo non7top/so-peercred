@@ -8,10 +8,14 @@ RUN_MUSL := docker compose run --rm dev-musl
 
 REQUIRED_PREBUILDS ?=
 
-.PHONY: build test test-musl test-bun test-deno test-emu lint cross package pack clean destroy
+.PHONY: build dist test test-musl test-bun test-deno test-emu lint cross package pack clean destroy
 
 build:
 	docker compose build dev dev-musl
+
+# Compiles the library to dist/ with the host uid, so the files are not unwritable.
+dist: build
+	$(RUN) npm run build
 
 test: build
 	$(RUN) npm test

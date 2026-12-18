@@ -36,9 +36,9 @@
       "ipc",
       "napi",
       "nodejs",
-      "so-peercred",
       "typescript",
-      "unix-domain-sockets"
+      "unix-domain-sockets",
+      "so-peercred"
     ]
   },
   "x-comment-branch_protection": "https://docs.github.com/en/rest/branches/branch-protection#update-branch-protection",

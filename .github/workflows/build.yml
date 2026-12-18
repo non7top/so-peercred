@@ -56,9 +56,7 @@ jobs:
         run: make cross
 
       - name: Compile the library for the emulated runs
-        run: |
-          make build
-          docker compose run --rm dev npm run build
+        run: make dist
 
       - uses: actions/upload-artifact@v7.0.2
         with:
