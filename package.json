@@ -1,0 +1,73 @@
+{
+  "name": "so-peercred",
+  "version": "0.0.0",
+  "description": "Read UNIX domain socket peer credentials (pid, uid, gid) in Node.js, Bun and Deno without spawning processes",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/src/index.d.ts",
+        "default": "./esm/index.mjs"
+      },
+      "require": {
+        "types": "./dist/src/index.d.ts",
+        "default": "./dist/src/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "esm",
+    "native",
+    "NOTICE",
+    "prebuilds",
+    "scripts/build-native.sh"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/non7top/so-peercred.git"
+  },
+  "bugs": {
+    "url": "https://github.com/non7top/so-peercred/issues"
+  },
+  "homepage": "https://github.com/non7top/so-peercred#readme",
+  "scripts": {
+    "build": "tsc",
+    "build:native": "sh scripts/build-native.sh",
+    "build:native:local": "sh scripts/build-native.sh --local",
+    "types:check": "tsc --noEmit",
+    "prepack": "tsc",
+    "prepublishOnly": "node scripts/check-prebuilds.mjs prebuilds --require linux-x64,linux-arm64,linux-arm,linux-ppc64,linux-s390x,linux-riscv64,linux-ia32,darwin",
+    "test:run": "npm run build && node --test dist/tests/peercred.test.js",
+    "test": "npm run build:native && npm run test:run"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "linux",
+    "darwin"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "so_peercred",
+    "peercred",
+    "unix-domain-sockets",
+    "uds",
+    "socket",
+    "credentials",
+    "napi",
+    "bun",
+    "ipc"
+  ],
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.0"
+  }
+}

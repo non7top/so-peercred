@@ -1,0 +1,31 @@
+so-peercred
+Copyright (c) 2026 so-peercred contributors. Licensed under the MIT License (see LICENSE).
+
+Attribution
+
+The design of this package was informed by the peer credential helper in
+@cotal-ai/seat 0.209.0, which is licensed under the Apache License,
+Version 2.0:
+
+  package:    @cotal-ai/seat (packages/seat)
+  repository: https://github.com/Cotal-AI/Cotal
+  license:    https://www.apache.org/licenses/LICENSE-2.0
+
+No source code from that package is copied into this one. The following
+approaches were taken from reading it and then written independently here:
+
+  - shipping a prebuilt Node-API addon per platform with no binding.gyp and
+    no install script, so installing never compiles anything;
+  - locating the Node.js headers in the include/node directory next to the
+    running node binary;
+  - targeting macOS 11 as the minimum deployment version;
+  - checking before publishing that each prebuilt binary matches the CPU its
+    directory name claims (ELF machine, Mach-O slices);
+  - refusing to publish a tarball that lacks a required prebuilt binary;
+  - error messages that name the platform, architecture and path tried;
+  - the advice that a pid is not an ownership or lifecycle fence.
+
+The upstream LICENSE file in that package does not name a copyright holder, and
+the package contains no NOTICE file. If code from it is ever copied here, the
+Apache-2.0 terms apply to that code: keep its license text, keep its copyright
+and NOTICE content, and mark the files that were changed.
