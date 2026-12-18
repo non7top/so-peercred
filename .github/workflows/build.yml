@@ -77,7 +77,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [linux/arm/v7, linux/ppc64le, linux/s390x, linux/arm64]
+        include:
+          - { platform: linux/arm/v7, services: 'emu emu-musl' }
+          - { platform: linux/arm64, services: 'emu emu-musl' }
+          - { platform: linux/ppc64le, services: 'emu' }
+          - { platform: linux/s390x, services: 'emu-musl' }
     steps:
       - uses: actions/checkout@v7
 
@@ -93,14 +97,15 @@ jobs:
 
       - uses: docker/setup-qemu-action@v4
 
-      - name: Run the tests on glibc and on musl
+      - name: Run the tests on the libcs Node publishes an image for
         env:
           EMU_PLATFORM: ${{ matrix.platform }}
+          EMU_SERVICES: ${{ matrix.services }}
         run: make test-emu
 
   macos:
     name: macos (node ${{ matrix.node }})
-    runs-on: macos-14
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:

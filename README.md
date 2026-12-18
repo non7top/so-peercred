@@ -22,7 +22,7 @@ Prebuilt binaries ship inside the package, so there is no install script and no 
 | Platform | Binary | Checked how |
 |---|---|---|
 | Linux x64 | `prebuilds/linux-x64` | run on glibc and musl, Node 18 to 26, Bun, Deno |
-| Linux arm64, arm (v7), ppc64le, s390x | `prebuilds/linux-<cpu>` | CI runs the tests on glibc and musl images, under QEMU where not native |
+| Linux arm64, arm (v7), ppc64le, s390x | `prebuilds/linux-<cpu>` | CI runs the tests under QEMU where not native: glibc and musl, except ppc64le (glibc only) and s390x (musl only), the only images Node publishes |
 | Linux riscv64, ia32 | `prebuilds/linux-<cpu>` | built and ELF-header checked only, never run |
 | macOS | `prebuilds/darwin` (arm64 and x64 slices) | CI on an arm64 runner; the x64 slice is header-checked only |
 

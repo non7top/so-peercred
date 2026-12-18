@@ -38,10 +38,12 @@ cross:
 	docker compose run --rm cross sh scripts/cross-build.sh
 
 # Runs dist/ against prebuilds/ on another CPU under QEMU, e.g.
-# make test-emu EMU_PLATFORM=linux/s390x. Needs `make cross` and a compiled dist/.
+# make test-emu EMU_PLATFORM=linux/s390x EMU_SERVICES=emu-musl. Needs `make cross`
+# and `make dist`. Node publishes glibc images for ppc64le but not s390x, and
+# Alpine images for s390x but not ppc64le, so the services are chosen per CPU.
+EMU_SERVICES ?= emu emu-musl
 test-emu:
-	docker compose run --rm emu dist/tests/peercred.test.js
-	docker compose run --rm emu-musl dist/tests/peercred.test.js
+	for s in $(EMU_SERVICES); do docker compose run --rm $$s dist/tests/peercred.test.js || exit 1; done
 
 lint: build
 	$(RUN) npm run types:check
