@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         runner: [ubuntu-latest]
-        node: ['18', '20', '22', '24', '26']
+        node: ['22', '24', '26']
         include:
           - { runner: ubuntu-24.04-arm, node: '22' }
     env:
@@ -104,18 +104,14 @@ jobs:
         run: make test-emu
 
   macos:
-    name: macos (node ${{ matrix.node }})
+    name: macos (node 22)
     runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: ['18', '22', '24']
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v7.2.0
         with:
-          node-version: ${{ matrix.node }}
+          node-version: '22'
 
       - run: npm ci
 

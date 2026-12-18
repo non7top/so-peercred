@@ -46,7 +46,7 @@
     "test": "npm run build:native && npm run test:run"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "os": [
     "linux",

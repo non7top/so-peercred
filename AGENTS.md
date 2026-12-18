@@ -4,7 +4,7 @@ Node.js and Bun package that reads the peer credentials of a connected UNIX doma
 
 ## Rules for the code
 
-- The native addon is plain C against `<node_api.h>` with `NAPI_VERSION 8`: no C++, no `node-addon-api`, no `node-gyp`, no install script, no `binding.gyp`. One binary per CPU works across Node >= 18, Bun and Deno.
+- The native addon is plain C against `<node_api.h>` with `NAPI_VERSION 8`: no C++, no `node-addon-api`, no `node-gyp`, no install script, no `binding.gyp`. One binary per CPU works across Node >= 22, Bun and Deno.
 - Linux binaries are linked with `-nodefaultlibs`: the few libc calls resolve from the host process at load time, so one file serves glibc and musl. `build-native.sh` fails if `readelf` shows a NEEDED entry. Do not add libc features that glibc and musl do not both export (no `_FORTIFY_SOURCE`, no stack protector).
 - Support more platforms by adding a branch in `native/so_peercred.c` and a CI job that runs the tests there. A platform whose code was never run must not ship a prebuild or be listed as supported.
 - Every public function fails closed: it returns `null` and does not throw, except `peerCredOrThrow`. The addon returns `null` for any failure and never throws.
@@ -40,13 +40,13 @@ make lint        # tsc --noEmit
 make package     # host addon build, npm pack, check-package.sh
 ```
 
-`NODE_VERSION` (default 22) picks the Node major; CI runs 18, 20, 22, 24 and 26 on x64 and 22 on arm64. QEMU is not registered on a plain host, and registering it is a host-wide change: the emulated runs happen in CI. macOS cannot be built in a container, so the `build` workflow compiles and tests it on a macOS runner.
+`NODE_VERSION` (default 22) picks the Node major; CI runs 22, 24 and 26 on x64, and 22 on arm64 and macOS (macOS runners are scarce, so one job). Node 18 and 20 are past end of life and are not tested. QEMU is not registered on a plain host, and registering it is a host-wide change: the emulated runs happen in CI. macOS cannot be built in a container, so the `build` workflow compiles and tests it on a macOS runner.
 
 ## Commits, PRs, CI
 
 - Conventional Commits; the scope names the area (`fix(native):`), never the product. Dependabot uses `deps`.
 - Merge commits only, and a PR is required on `master`. release-please reads every commit that lands, so each one must conform; CI checks the PR title and every commit.
-- Workflows in `.github/workflows`: `build` (Linux glibc and musl on Node 18 to 26, Bun, Deno, cross builds with QEMU runs, macOS), `pre-commit`, `lint` (shared actionlint), `conventional-commits`, `release-please`, `release-please-preview`, `release`.
+- Workflows in `.github/workflows`: `build` (Linux glibc and musl on Node 22 to 26, Bun, Deno, cross builds with QEMU runs, macOS), `pre-commit`, `lint` (shared actionlint), `conventional-commits`, `release-please`, `release-please-preview`, `release`.
 - Repo settings are declarative in `.github/repo-config.json`; `gh repo-config push --dry-run` printing "No changes" is the drift check.
 - Test a workflow with `act` on a throwaway copy of the repo, never with `--bind` on the working tree. Jobs that attest, sign or publish need real OIDC and only run on GitHub.
 

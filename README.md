@@ -21,12 +21,12 @@ Prebuilt binaries ship inside the package, so there is no install script and no 
 
 | Platform | Binary | Checked how |
 |---|---|---|
-| Linux x64 | `prebuilds/linux-x64` | run on glibc and musl, Node 18 to 26, Bun, Deno |
+| Linux x64 | `prebuilds/linux-x64` | run on glibc and musl, Node 22, 24 and 26, Bun, Deno |
 | Linux arm64, arm (v7), ppc64le, s390x | `prebuilds/linux-<cpu>` | CI runs the tests under QEMU where not native: glibc and musl, except ppc64le (glibc only) and s390x (musl only), the only images Node publishes |
 | Linux riscv64, ia32 | `prebuilds/linux-<cpu>` | built and ELF-header checked only, never run |
 | macOS | `prebuilds/darwin` (arm64 and x64 slices) | CI on an arm64 runner; the x64 slice is header-checked only |
 
-The Linux binaries link no libc, so one file per CPU serves both glibc and musl. The binary uses Node-API version 8, so it works on Node.js >= 18 and on Bun and Deno. Prebuilt binaries ship inside the package: no install script, no `binding.gyp`, no compiler needed.
+The Linux binaries link no libc, so one file per CPU serves both glibc and musl. The binary uses Node-API version 8, so it works on Node.js >= 22 and on Bun and Deno. Prebuilt binaries ship inside the package: no install script, no `binding.gyp`, no compiler needed.
 
 Everything else loads no binary. Windows, the BSDs and illumos are not implemented: every function returns `null`, `isSupported()` is `false`, and the first lookup emits a warning. On a Linux or macOS CPU without a prebuild, `sh scripts/build-native.sh --local` compiles `native/so_peercred.c` into `build/`, which the loader tries last. It needs a C compiler and the Node.js headers.
 
