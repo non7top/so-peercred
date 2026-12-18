@@ -1,7 +1,7 @@
 {
   "name": "so-peercred",
   "version": "0.0.0",
-  "description": "Read UNIX domain socket peer credentials (pid, uid, gid) in Node.js and Bun without spawning processes",
+  "description": "Read UNIX domain socket peer credentials (pid, uid, gid) in Node.js, Bun and Deno without spawning processes",
   "license": "MIT",
   "type": "commonjs",
   "main": "dist/src/index.js",
