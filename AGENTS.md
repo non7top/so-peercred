@@ -40,7 +40,7 @@ make lint        # tsc --noEmit
 make package     # host addon build, npm pack, check-package.sh
 ```
 
-`NODE_VERSION` (default 22) picks the Node major; CI runs 22, 24 and 26 on x64 and macOS, and 22 on arm64. Node 18 and 20 are past end of life and are not tested. QEMU is not registered on a plain host, and registering it is a host-wide change: the emulated runs happen in CI. macOS cannot be built in a container, so the `build` workflow compiles and tests it on a macOS runner.
+`NODE_VERSION` (default 22) picks the Node major; CI runs 22, 24 and 26 on x64, and 22 on arm64 and macOS (macOS runners are scarce, so one job). Node 18 and 20 are past end of life and are not tested. QEMU is not registered on a plain host, and registering it is a host-wide change: the emulated runs happen in CI. macOS cannot be built in a container, so the `build` workflow compiles and tests it on a macOS runner.
 
 ## Commits, PRs, CI
 
