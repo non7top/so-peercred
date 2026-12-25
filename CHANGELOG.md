@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/non7top/so-peercred/compare/v0.1.0...v0.1.1) (2026-12-25)
+
+
+### Dependencies
+
+* bump typescript ([35686f8](https://github.com/non7top/so-peercred/commit/35686f85b9d30796d0a3730f112d68044f5998c8))
+
 ## 0.1.0 (2026-12-18)
 
 
